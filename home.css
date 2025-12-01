@@ -1,0 +1,20 @@
+body {
+background:linear-gradient(to right,#2E3D32,#3A3A3A);
+}
+button {
+    display:flex;
+    align-items: center;
+    justify-content:center;
+    display:block;
+    margin:0 auto;
+    }
+input {
+display:block;
+margin: 0 auto;
+border-radius:10px;
+width:300px;
+height:40px;
+ }   
+ .text{
+text-align:center;
+ }

@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <h2 align="center">Мои заметки</h2>
+  <input type="text" id="userInput" class="text" placeholder="Заметка">
+  <button onclick="folder()">Добавить заметку</button>
+  <p id="output"></p>
+
+<script>
+function folder() {
+  const inputValue = document.getElementById("userInput").value;
+  let notes = JSON.parse(localStorage.getItem("savedNotes")) || [];
+
+  if (inputValue.trim() !== "") {
+    notes.push(inputValue);
+    localStorage.setItem("savedNotes", JSON.stringify(notes));
+  }no
+
+  document.getElementById("userInput").value = "";
+  renderNotes();
+}
+
+function renderNotes() {
+  let notes = JSON.parse(localStorage.getItem("savedNotes")) || [];
+  let outputHTML = "Вы сохранили:<br>";
+
+  outputHTML += notes.map((note, index) =>
+    `<div id="note-${index}">
+      ${index + 1}. <span id="text-${index}">${note}</span>
+      <button onclick="editNote(${index})">Редактировать</button>
+      <button onclick="tertyer(${index})">Удалить</button>
+    </div>`
+  ).join("<br>");
+
+  document.getElementById("output").innerHTML = outputHTML;
+}
+
+function tertyer(index) {
+  let notes = JSON.parse(localStorage.getItem("savedNotes")) || [];
+  notes.splice(index, 1);
+  localStorage.setItem("savedNotes", JSON.stringify(notes));
+  renderNotes();
+}
+
+function editNote(index) {
+  let notes = JSON.parse(localStorage.getItem("savedNotes")) || [];
+  const noteText = notes[index];
+
+  const noteDiv = document.getElementById(`note-${index}`);
+  noteDiv.innerHTML = `
+    ${index + 1}. <input type="text" id="editInput-${index}" value="${noteText}">
+    <button onclick="saveNote(${index})">Сохранить</button>
+    <button onclick="renderNotes()">Отмена</button>
+  `;
+}
+
+function saveNote(index) {
+  let notes = JSON.parse(localStorage.getItem("savedNotes")) || [];
+  const newText = document.getElementById(`editInput-${index}`).value;
+
+  if (newText.trim() !== "") {
+    notes[index] = newText;
+    localStorage.setItem("savedNotes", JSON.stringify(notes));
+    renderNotes();
+  }
+}
+
+window.onload = renderNotes;
+</script>
+</body>
+</html>
